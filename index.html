@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 planlayıcım</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2027">
+<meta name="theme-color" content="#e9d8f3">
+<meta name="claude:search" content="Türkçe bir 2027 planlayıcısı. Yaprak şeklinde alışkanlık takibi, günün planı, renkli aylık takvim, el yazılı sabah sayfaları defteri, bütçe ve 365 noktalı yıl görünümü. Açılışta yazılar dönerek çiçeğe dönüşür.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;600&family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9d8f3;--card:#dcc0f0;--ink:#32163f;--acc:#7a2d9c;--soft:#c9a3e0;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root[data-renk=kahve]{--bg:#2b1a13;--card:#3a251c;--ink:#f7e9df;--acc:#e3a1ad;--soft:#5a3d30;--on:#2b1a13}
+:root[data-renk=leopar]{--bg:#d9a45c;--card:#f0d29c;--ink:#2b190f;--acc:#8a4b1f;--soft:#e8cc9c}
+:root[data-renk=orkide]{--bg:#e9d8f3;--card:#dcc0f0;--ink:#32163f;--acc:#7a2d9c;--soft:#c9a3e0}
+:root[data-renk=buz]{--bg:#d8ecf7;--card:#bfe2f5;--ink:#12303f;--acc:#1f6385;--soft:#9ccbe4}
+:root[data-renk=zebra]{--bg:#f7f4ef;--card:#f1c6d8;--ink:#141414;--acc:#a51d53;--soft:#e3a3bd}
+:root[data-renk=simli]{--bg:#2a1545;--card:#3b2160;--ink:#fbf0ff;--acc:#f0a8e0;--soft:#5d3d87;--on:#2a1545}
+:root[data-renk=altin]{--bg:#cfa646;--card:#f0d584;--ink:#3a2a0a;--acc:#70500a;--soft:#dcb952}
+:root[data-renk=simpembe]{--bg:#e77fae;--card:#f8bfda;--ink:#45102a;--acc:#9c1f59;--soft:#ee97c0}
+.sw[aria-pressed=true]{border-color:var(--ink);transform:scale(1.15)}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh}
+main{max-width:860px;margin:auto;padding:16px 14px 96px}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.2}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);padding:12px 16px;border-radius:18px;margin-bottom:12px}
+h1{font-size:1.5rem}h2{font-size:1.25rem;margin-bottom:10px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:var(--soft);border-radius:99px;padding:8px 14px;cursor:pointer}
+button.pri,button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+input,select,textarea{background:transparent;border:1px solid var(--soft);border-radius:10px;padding:8px 10px;width:100%;min-width:0}
+select option{background:var(--card)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;background:var(--card);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{background:none;padding:8px 11px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.leaves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.leaf{background:none;padding:0;border-radius:12px;font-size:.85rem}
+.leaf svg{width:80%;display:block;margin:auto}
+.leaf rect{fill:var(--acc);transition:.5s}
+.bloom{display:block;margin:0 auto 10px;width:150px;animation:ac 1.2s ease-out}
+@keyframes ac{from{transform:scale(0) rotate(-120deg)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{border-radius:10px;padding:6px 0;min-height:52px;background:var(--bg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 1px}
+.p{background:var(--acc)}.c{background:#e58aa5}.s{background:#8a9a4a}
+.page{font:500 1.5rem/36px Caveat,cursive;width:100%;height:432px;resize:none;border:0;border-left:3px double var(--acc);border-radius:4px 16px 16px 4px;padding:0 14px;background:repeating-linear-gradient(var(--card) 0 35px,var(--soft) 35px 36px) local;transform-origin:left}
+.flip{animation:flip .6s ease}
+@keyframes flip{from{transform:rotateY(-85deg);opacity:.3}}
+.book{perspective:1200px}
+.year{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:4px}
+.year i{aspect-ratio:1;border-radius:50%;background:var(--soft)}
+.year i.on{background:var(--acc)}.year i.full{box-shadow:0 0 7px 2px var(--acc)}
+.year i.now{outline:2px solid var(--ink)}
+progress{width:100%;height:14px;accent-color:var(--acc)}
+#intro{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:hidden;cursor:pointer}
+#intro span{position:absolute;left:50%;top:50%;white-space:nowrap;font:500 1.6rem Caveat,cursive}
+#intro svg{position:absolute;left:50%;top:50%;width:230px;translate:-50% -50%;opacity:0;transition:opacity .9s,scale .9s;scale:.4}
+.sw{width:44px;height:44px;border:3px solid var(--card)}
+.card{background:none;padding:8px 0}
+.card:not(:has(*)){background:var(--card);padding:12px 16px}
+.card h2,.card p:not(.row){display:table;background:var(--card);padding:4px 12px;border-radius:12px}
+.card span:not(:empty),.cal b,#durum{background:var(--card);border-radius:8px;padding:2px 8px}
+input,select,textarea,.year,.leaf,.cal button{background-color:var(--card)}
+.year{padding:10px;border-radius:14px}
+.leaf{padding:6px 2px}
+</style>
+</head>
+<body>
+<div id="intro" role="button" tabindex="0" aria-label="Açılışı geç"></div>
+<main><header><div><h1>2027 planlayıcım</h1><small id="kelime"></small></div><button id="ayarBtn">Ayarlar</button></header><div id="view"></div><small id="durum">Bu cihaza kaydediliyor</small></main>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LS='plan2027';let C={};try{C=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+let col=null;const timers={},chain={};
+const get=(k,d)=>C[k]?structuredClone(C[k].v):d;
+const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(C))}catch(e){}};
+function push(k){chain[k]=(chain[k]||Promise.resolve()).then(()=>col.doc(k).set(C[k])).then(()=>$('#durum').textContent='Hesabına kaydedildi').catch(()=>$('#durum').textContent='Hesaba kaydedilemedi, bu cihazda duruyor')}
+function put(k,v){C[k]={v,t:Date.now()};keep();if(col){clearTimeout(timers[k]);timers[k]=setTimeout(()=>push(k),700)}}
+const DEF={renk:'orkide',kelime:'En iyi halim',aliskanlik:['Kendimi geliştirme','Astroloji','Para biriktirme','Yoga ve pilates','Bakım','Kur’an okuma'],hedef:[['Sağlık','Haftada 3 gün yoga veya pilates'],['Sağlık','Uyku düzenimi korumak'],['Para','iPhone için birikim yapmak'],['Para','İş bulmak ya da kendi işimi kurmak'],['Para','Yeteneklerimi listeleyip biriyle içerik denemek'],['Kişisel gelişim','En güzel ve en iyi halime dönüşmek için çabalamak']],kuruldu:false,iphone:0};
+const ayar=()=>({...DEF,...get('ayar',{})});
+const setA=o=>{put('ayar',{...ayar(),...o});paint()};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const bugun=()=>iso(new Date()),tarih=(s,o={day:'numeric',month:'long',weekday:'long'})=>new Date(s+'T12:00').toLocaleDateString('tr-TR',o);
+const PLAN='10.00 Uyan, sabah sayfaları\n10.30 Yoga veya pilates\nÖğlen – 17.00 Ders\n17.30 Yemek ve dinlenme\n19.00 Kendimi geliştirme, iş fikri\n21.00 Astroloji\n22.30 Kur’an okuma\n23.30 Bakım, birikim notu\n00.30 Uyku';
+let tab='Bugün',ay=new Date().getFullYear()<2027?new Date(2027,0,1):new Date(),sec=null,defter=bugun(),kur=false;
+const flower=(cls,w='')=>`<svg class="${cls}" viewBox="-60 -60 120 120" ${w} aria-hidden="true">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse rx="15" ry="30" cy="-28" transform="rotate(${a})" style="fill:var(--acc)" opacity=".85"/>`).join('')}<circle r="16" fill="#e9b85c"/></svg>`;
+const DC={};
+function desen(ad){if(DC[ad]!==undefined)return DC[ad];let s=11,b='';const r=()=>(s=s*16807%2147483647)/2147483647,T=240,f=n=>n.toFixed(1);
+if(ad=='leopar'){for(let i=0;i<16;i++){const x=(i%4)*60+15+r()*26+(Math.floor(i/4)%2)*25,y=Math.floor(i/4)*60+15+r()*26,R=12+r()*8,P=(a,k)=>f(x+Math.cos(a)*R*k)+' '+f(y+Math.sin(a)*R*k*.8);
+let d='M'+P(0,.8);for(let j=1;j<=6;j++)d+='Q'+P(j*1.047-.52,.6+r()*.6)+' '+P(j*1.047,.55+r()*.35);b+=`<path d='${d}Z' fill='#a9682b'/>`;
+let a=r()*6;for(let j=0;j<3;j++){const u=.8+r()*.8;b+=`<path d='M${P(a,1)}Q${P(a+u/2,1.15+r()*.3)} ${P(a+u,.95+r()*.2)}' fill='none' stroke='#24140a' stroke-width='${f(5+r()*4)}' stroke-linecap='round'/>`;a+=u+.45+r()*.35}
+b+=`<ellipse cx='${f(x+30)}' cy='${f(y+24+r()*8)}' rx='${f(2+r()*4)}' ry='${f(2+r()*3)}' fill='#24140a'/>`}}
+else if(ad=='zebra'){for(let i=0;i<6;i++){const L=[],R=[];for(let y=0;y<=T;y+=12){const t=y/T*6.2832,x=i*40+16*Math.sin(t+i*1.047)+6*Math.sin(3*t+i*2.094),w=7+5*Math.sin(2*t+i*2.094)+3*Math.sin(5*t+i);L.push(f(x-w)+' '+y);R.unshift(f(x+w)+' '+y)}b+=`<path d='M${L.concat(R).join('L')}Z' fill='#161616'/>`}}
+else if(['simli','altin','simpembe'].includes(ad)){const c=ad=='altin'?['#fff6c9','#ffe27a','#9c741c','#fff']:ad=='simli'?['#fff','#d9a8ff','#7fd8ff','#ff9fe0']:['#fff','#ffd9ea','#b92c6c','#ffe6a3'];for(let i=0;i<420;i++)b+=`<circle cx='${f(r()*T)}' cy='${f(r()*T)}' r='${f(.5+r()*r()*2.6)}' fill='${c[i%4]}' opacity='${f(.4+r()*.6)}'/>`;for(let i=0;i<14;i++){const k=4+r()*6;b+=`<path d='M${f(10+r()*220)} ${f(10+r()*220)}q0 ${f(k)} ${f(k)} ${f(k)}q${f(-k)} 0 ${f(-k)} ${f(k)}q0 ${f(-k)} ${f(-k)} ${f(-k)}q${f(k)} 0 ${f(k)} ${f(-k)}z' fill='#fff'/>`}}
+if(!b)return DC[ad]='';let g='';for(const x of[-T,0,T])for(const y of[-T,0,T])g+=`<g transform='translate(${x} ${y})'>${b}</g>`;
+return DC[ad]=`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${T}' height='${T}'>${g}</svg>`).replace(/'/g,'%27')}')`}
+function paint(){const a=ayar();if(['pembe','haki'].includes(a.renk))a.renk='orkide';document.documentElement.dataset.renk=a.renk;document.body.style.backgroundImage=desen(a.renk);$('#kelime').textContent='Yılın kelimesi: '+a.kelime}
+const renkler=()=>`<div class="row">${[['kahve','Acı kahve','#3a251c'],['leopar','Leopar','#d9a45c'],['orkide','Mor orkide','#a85cc7'],['buz','Buz mavisi','#a8daf0'],['zebra','Zebra','#f7f4ef'],['simli','Simli mor','#2a1545'],['simpembe','Simli pembe','#e77fae'],['altin','Simli altın','#cfa646']].map(r=>`<button class="sw" data-renk="${r[0]}" style="background:${desen(r[0])} center/90px ${r[2]}" aria-label="${r[1]}" title="${r[1]}" aria-pressed="${ayar().renk==r[0]}"></button>`).join('')}</div>`;
+function ayarlar(){const a=ayar();return `<div class="card"><h2>Rengim</h2>${renkler()}</div><div class="card"><h2>Hedeflerim</h2><p>Her satıra: Alan: hedef</p><textarea id="ah" rows="7">${esc(a.hedef.map(h=>h.join(': ')).join('\n'))}</textarea></div><div class="card"><h2>Alışkanlıklarım</h2><p>Her satıra bir tane</p><textarea id="aa" rows="7">${esc(a.aliskanlik.join('\n'))}</textarea></div><div class="card"><h2>Yılın kelimesi</h2><input id="ak" value="${esc(a.kelime)}" aria-label="Yılın kelimesi"></div><button class="pri" id="bitir">Kaydet ve başla</button>`}
+const V={
+'Bugün'(){const a=ayar(),k='g-'+bugun(),g=get(k,{y:{}}),done=a.aliskanlik.every(n=>g.y[n]==3);return `<div class="two"><div class="card"><h2>${tarih(bugun())}</h2>${done?flower('bloom')+'<p>Çiçeğin açtı. Bugün hepsi tamam.</p>':'<p>Yaprağa dokundukça dolar, üç dokunuşta tamamlanır.</p>'}<div class="leaves">${a.aliskanlik.map((n,i)=>{const f=g.y[n]||0;return `<button class="leaf" data-yaprak="${i}" aria-label="${esc(n)}, ${f}/3"><svg viewBox="0 0 80 100"><clipPath id="l${i}"><path d="M40 2C80 30 82 75 40 98C-2 75 0 30 40 2Z"/></clipPath><g clip-path="url(#l${i})"><path d="M0 0H80V100H0Z" style="fill:var(--soft)"/><rect width="80" y="${100-f*100/3}" height="100"/></g><path d="M40 20V98" stroke="var(--card)" stroke-width="2"/></svg>${esc(n)}</button>`}).join('')}</div></div><div class="card"><h2>Günün planı</h2><textarea rows="11" data-plan="${k}" aria-label="Günün planı">${esc(g.p??PLAN)}</textarea></div></div>`},
+'Ay'(){const y=ay.getFullYear(),m=ay.getMonth(),bos=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let h=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(bos);for(let d=1;d<=n;d++){const s=iso(new Date(y,m,d)),t=gun(s);h+=`<button data-gun="${s}" aria-pressed="${sec==s}">${d}<br>${t.p?'<i class="dot p" style="outline:1px solid var(--ink)"></i>':''}${t.c?'<i class="dot c"></i>':''}${t.s?'<i class="dot s"></i>':''}</button>`}let e='';if(sec){const t=gun(sec);e=`<div class="card"><h2>${tarih(sec)}</h2><input id="not" value="${esc(t.p)}" placeholder="Bu günün planı" aria-label="Plan"><p class="row" style="margin-top:8px"><button data-bakim="c" aria-pressed="${t.c}">Cilt bakımı</button><button data-bakim="s" aria-pressed="${t.s}">Saç bakımı</button></p></div>`}return `<div class="card"><div class="row" style="justify-content:space-between"><button data-ay="-1" aria-label="Önceki ay">‹</button><h2>${ay.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}</h2><button data-ay="1" aria-label="Sonraki ay">›</button></div><div class="cal">${h}</div><p><i class="dot p"></i> plan <i class="dot c"></i> cilt <i class="dot s"></i> saç</p></div>${e}<div class="card">Önerilen düzen: cilt temizliği ve nemlendirme her akşam; maske veya peeling çarşamba ve pazar; saç bakımı salı ve cuma. Güne dokunup değiştirebilirsin.</div>`},
+'Defter'(){return `<div class="card"><h2>Sabah sayfaları</h2><div class="row" style="justify-content:space-between"><button data-sayfa="-1">Önceki sayfa</button><span>${tarih(defter)}</span><button data-sayfa="1">Sonraki sayfa</button></div></div><div class="book"><textarea class="page flip" data-defter="s-${defter}" placeholder="Günaydın. Aklından ne geçiyorsa yaz…" aria-label="Sabah sayfası">${esc(get('s-'+defter,''))}</textarea></div>`},
+'Bütçe'(){const k='b-'+bugun().slice(0,7),l=get(k,[]),top=t=>l.filter(x=>x.t==t).reduce((s,x)=>s+x.a,0),tum=Object.keys(C).filter(x=>x.startsWith('b-')).flatMap(x=>C[x].v).filter(x=>x.t=='Birikim').reduce((s,x)=>s+x.a,0),h=ayar().iphone,tl=n=>n.toLocaleString('tr-TR')+' ₺';return `<div class="two"><div><div class="card"><h2>iPhone hedefim</h2><p>${tl(tum)} biriktirdim${h?' / '+tl(h):''}</p><progress max="${h||1}" value="${h?tum:0}"></progress><input id="hedefTl" type="number" min="0" value="${h||''}" placeholder="Hedef tutar (₺)" aria-label="Hedef tutar"></div><div class="card"><h2>Bu ay</h2><p>Gelir: ${tl(top('Gelir'))}<br>Gider: ${tl(top('Gider'))}<br>Birikim: ${tl(top('Birikim'))}<br><b>Kalan: ${tl(top('Gelir')-top('Gider')-top('Birikim'))}</b></p></div></div><div class="card"><h2>Kayıt ekle</h2><p class="row"><select id="bt" aria-label="Tür"><option>Gelir</option><option>Gider</option><option>Birikim</option></select><input id="ba" type="number" min="0" placeholder="Tutar" aria-label="Tutar"><input id="bn" placeholder="Açıklama" aria-label="Açıklama"><button class="pri" id="ekle">Ekle</button></p>${l.length?l.map((x,i)=>`<div class="row" style="justify-content:space-between;margin-top:8px"><span>${x.t}: ${tl(x.a)} ${esc(x.n)}</span><button data-sil="${i}">Sil</button></div>`).join(''):'<p>Bu ay henüz kayıt yok.</p>'}</div></div>`},
+'2027'(){const a=ayar(),now=bugun();let dots='';for(let i=1;i<=365;i++){const s=iso(new Date(2027,0,i)),g=get('g-'+s),full=g&&a.aliskanlik.every(n=>g.y[n]==3);dots+=`<i class="${s<=now?'on':''} ${full?'full':''} ${s==now?'now':''}" title="${tarih(s)}"></i>`}const kalan=Math.ceil((new Date(2027,0,1)-new Date())/864e5),d=get('hd',{});return `<div class="card"><h2>Hedeflerim</h2>${a.hedef.map(h=>{const t=h.join(': ');return `<p style="margin:8px 0"><button data-hedef="${esc(t)}" aria-pressed="${!!d[t]}">✓</button> <b>${esc(h[0])}</b> ${esc(h.slice(1).join(': '))}</p>`}).join('')}</div><div class="card"><h2>365 gün</h2><p>${now<'2027-01-01'?'2027’ye '+kalan+' gün kaldı.':'Geçen günler yanar; tüm yaprakları dolan günler parlar.'}</p><div class="year">${dots}</div></div>`}};
+function gun(s){const w=new Date(s+'T12:00').getDay(),o=get('c-'+s.slice(0,7),{})[s]||{};return{p:o.p||'',c:o.c??(w==3||w==0),s:o.s??(w==2||w==5)}}
+function setGun(o){const k='c-'+sec.slice(0,7),m=get(k,{});m[sec]={...m[sec],...o};put(k,m)}
+function render(){paint();$('#view').innerHTML=kur?ayarlar():V[tab]();$('#nav').innerHTML=Object.keys(V).map(n=>`<button data-tab="${n}" aria-pressed="${!kur&&tab==n}">${n}</button>`).join('')}
+function formKaydet(){const sat=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);setA({aliskanlik:sat('#aa'),hedef:sat('#ah').map(x=>{const i=x.indexOf(':');return i<0?['Genel',x]:[x.slice(0,i),x.slice(i+1).trim()]}),kelime:$('#ak').value.trim()||DEF.kelime,kuruldu:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.renk){setA({renk:d.renk});b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));return}
+if(b.id=='ayarBtn')kur=true;else if(b.id=='bitir'){formKaydet();kur=false}else if(d.tab){tab=d.tab;kur=false}
+else if(d.yaprak){const k='g-'+bugun(),g=get(k,{y:{}}),n=ayar().aliskanlik[d.yaprak];g.y[n]=((g.y[n]||0)+1)%4;put(k,g)}
+else if(d.ay)ay=new Date(ay.getFullYear(),ay.getMonth()+ +d.ay,1);
+else if(d.gun)sec=d.gun;else if(d.bakim)setGun({[d.bakim]:!gun(sec)[d.bakim]});
+else if(d.sayfa){const t=new Date(defter+'T12:00');t.setDate(t.getDate()+ +d.sayfa);defter=iso(t)}
+else if(d.hedef){const h=get('hd',{});h[d.hedef]=!h[d.hedef];put('hd',h)}
+else if(b.id=='ekle'){const a=+$('#ba').value;if(!(a>0)){$('#ba').focus();return}const k='b-'+bugun().slice(0,7);put(k,[...get(k,[]),{t:$('#bt').value,a,n:$('#bn').value}])}
+else if(d.sil){const k='b-'+bugun().slice(0,7),l=get(k,[]);l.splice(+d.sil,1);put(k,l)}
+render()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.plan){const g=get(d.plan,{y:{}});g.p=t.value;put(d.plan,g)}else if(d.defter)put(d.defter,t.value);else if(t.id=='not')setGun({p:t.value})});
+document.addEventListener('change',e=>{if(e.target.id=='hedefTl'){setA({iphone:+e.target.value||0});render()}else if(e.target.id=='not')render()});
+function intro(){const box=$('#intro'),words=['ders','yoga','pilates','bakım','iPhone','birikim','Kur’an','astroloji','iş fikri','uyku','okuma','hedefler','su','plan','yetenek','cesaret'];
+const bitir=()=>{if(!box.isConnected)return;box.remove();if(!ayar().kuruldu){kur=true;render()}};box.onclick=box.onkeydown=bitir;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return bitir();
+box.innerHTML=words.map(w=>`<span>${w}</span>`).join('')+flower('');const s=[...box.querySelectorAll('span')],f=box.querySelector('svg'),t0=performance.now();
+(function f_(now){if(!box.isConnected)return;const t=(now-t0)/1000,p=Math.min(1,Math.max(0,(t-2)/2.2)),W=innerWidth,H=innerHeight;s.forEach((el,i)=>{const x=((i%4)-1.5)*W/4.4,y=(Math.floor(i/4)-1.5)*H/6+Math.sin(t*3+i)*18,a=i/16*6.283+p*9,r=Math.hypot(x,y)*(1-p);el.style.transform=`translate(-50%,-50%) translate(${x*(1-p)+Math.cos(a)*r*p}px,${y*(1-p)+Math.sin(a)*r*p}px) rotate(${p*360}deg) scale(${1-p*.7})`;el.style.opacity=1-Math.max(0,p-.7)/.3});if(p>.7){f.style.opacity=1;f.style.scale=1}if(t<5.4)requestAnimationFrame(f_);else bitir()})(t0)}
+render();intro();
+(async()=>{try{if(!window.claude)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const c=db.collection('data/users/'+await user.id());let ilk=true;
+c.onSnapshot(q=>{let yeni=false;const uzak={};q.docs.forEach(d=>{const v=JSON.parse(JSON.stringify(d.data()));uzak[d.id]=v.t;if(!C[d.id]||v.t>C[d.id].t){C[d.id]=v;yeni=true}});
+if(ilk&&!q.metadata?.fromCache){ilk=false;col=c;Object.keys(C).filter(k=>!uzak[k]||C[k].t>uzak[k]).forEach(push);$('#durum').textContent='Hesabına kaydediliyor'}
+if(yeni){keep();paint();if(kur&&uzak.ayar&&C.ayar.v.kuruldu&&C.ayar.t==uzak.ayar&&!document.querySelector('#view :focus')){kur=false;render()}else if(!kur&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))render()}})}catch(e){}})();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
